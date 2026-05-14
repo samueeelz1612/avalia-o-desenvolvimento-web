@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade 1 - Alter Ego Web</title>
+    <style>
+        /* sc_samuel_body: Estilo base com transição de cores para a transformação */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #e9ecef;
+            transition: background-color 0.6s ease-in-out;
+        }
+
+        /* sc_samuel_container: Centralizador principal do conteúdo */
+        .sc_samuel_container {
+            max-width: 1000px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* sc_samuel_btn_transformar: Botão de ação único exigido pelo enunciado */
+        #sc_samuel_btn_transformar {
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #28a745;
+            color: white;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        #sc_samuel_btn_transformar:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        /* sc_samuel_grid: Uso de CSS Grid para organizar os cards de forma flexível */
+        .sc_samuel_grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* sc_samuel_card_perfil: Estilização dos cards de informação */
+        .sc_samuel_card_perfil {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transition: transform 0.4s ease, background-color 0.6s;
+        }
+
+        /* sc_samuel_avatar: Foto de perfil com borda temática */
+        #sc_samuel_avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #28a745;
+            margin-bottom: 20px;
+            transition: border-color 0.6s;
+        }
+
+        /* sc_samuel_heroi_estilo: Classe aplicada pelo JS para mudar drasticamente o visual (Modo Herói) */
+        .sc_samuel_heroi_estilo {
+            background-color: #0a192f; /* Azul Marinho Profundo */
+        }
+
+        .sc_samuel_heroi_estilo .sc_samuel_card_perfil {
+            background-color: #b22222; /* Vermelho Fogo */
+            color: #ffffff;
+            transform: scale(1.02);
+        }
+
+        .sc_samuel_heroi_estilo #sc_samuel_avatar {
+            border-color: #ffffff;
+        }
+
+        .sc_samuel_heroi_estilo #sc_samuel_btn_transformar {
+            background-color: #ffffff;
+            color: #b22222;
+        }
+
+        /* sc_samuel_responsivo: Media Query para empilhar os cards em telas pequenas (celulares) */
+        @media (max-width: 768px) {
+            .sc_samuel_grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body id="sc_samuel_body_site">
+
+    <div class="sc_samuel_container">
+        <!-- Requisito: Apenas um botão para a transformação -->
+        <button id="sc_samuel_btn_transformar" onclick="sc_samuel_funcao_transformar()">Transformar!</button>
+
+        <div class="sc_samuel_grid">
+            <!-- Card Principal -->
+            <div class="sc_samuel_card_perfil">
+                <img id="sc_samuel_avatar" src="foto_samuel.jpg" alt="Perfil">
+                <h2 id="sc_samuel_txt_nome">Samuel da Silva</h2>
+                <p><strong>Idade:</strong> <span id="sc_samuel_txt_idade">18</span> anos</p>
+            </div>
+
+            <!-- Card Sobre -->
+            <div class="sc_samuel_card_perfil">
+                <h3>Sobre Mim</h3>
+                <p id="sc_samuel_txt_bio">Sou um estudante de ADS na Santa Casa e sou um amante dos esportes.</p>
+            </div>
+
+            <!-- Card Preferências -->
+            <div class="sc_samuel_card_perfil">
+                <h3>Preferências</h3>
+                <p><strong>Comida Favorita:</strong> <span id="sc_samuel_txt_comida">Churrasco</span></p>
+                <p><strong>Meus Hobbys:</strong> <span id="sc_samuel_txt_hobbys">Lutas e Futebol</span></p>
+            </div>
+
+            <!-- Card Extra 1: Time -->
+            <div class="sc_samuel_card_perfil">
+                <h3>Paixão Nacional</h3>
+                <p id="sc_samuel_txt_time">Santos FC</p>
+            </div>
+
+            <!-- Card Extra 2: Localização -->
+            <div class="sc_samuel_card_perfil">
+                <h3>Onde Estudo</h3>
+                <p id="sc_samuel_txt_faculdade">Faculdade de Ciências Médicas da Santa Casa (ADS)</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variável de controle de estado (booleana)
+        let sc_samuel_estado_heroi = false;
+
+        /* sc_samuel_funcao_transformar: Manipula o DOM para alternar conteúdos e estilos */
+        function sc_samuel_funcao_transformar() {
+            // Referenciando os elementos do HTML
+            const body = document.getElementById('sc_samuel_body_site');
+            const nome = document.getElementById('sc_samuel_txt_nome');
+            const idade = document.getElementById('sc_samuel_txt_idade');
+            const bio = document.getElementById('sc_samuel_txt_bio');
+            const comida = document.getElementById('sc_samuel_txt_comida');
+            const hobbys = document.getElementById('sc_samuel_txt_hobbys');
+            const avatar = document.getElementById('sc_samuel_avatar');
+            const botao = document.getElementById('sc_samuel_btn_transformar');
+            const time = document.getElementById('sc_samuel_txt_time');
+            const facul = document.getElementById('sc_samuel_txt_faculdade');
+
+            if (!sc_samuel_estado_heroi) {
+                // Aplica dados do Capitão América
+                nome.innerText = "Capitão América (Steve Rogers)";
+                idade.innerText = "93";
+                bio.innerText = "Sou um símbolo de patriotismo, um super-herói e o primeiro Vingador.";
+                comida.innerText = "Cookies Caseiros";
+                hobbys.innerText = "Ser habilidoso em todas as artes marciais";
+                time.innerText = "Vingadores (Avengers)";
+                facul.innerText = "Exército dos Estados Unidos";
+                avatar.src = "capitao_america.jpg"; // Troca para imagem do herói na pasta
+
+                body.classList.add('sc_samuel_heroi_estilo');
+                botao.innerText = "Voltar ao Normal";
+                sc_samuel_estado_heroi = true;
+            } else {
+                // Retorna aos dados do Samuel
+                nome.innerText = "Samuel da Silva";
+                idade.innerText = "18";
+                bio.innerText = "Sou um estudante de ADS na Santa Casa e sou um amante dos esportes.";
+                comida.innerText = "Churrasco";
+                hobbys.innerText = "Lutas e Futebol";
+                time.innerText = "Santos FC";
+                facul.innerText = "Faculdade de Ciências Médicas da Santa Casa (ADS)";
+                avatar.src = "foto_samuel.jpg"; // Retorna para sua foto na pasta
+
+                body.classList.remove('sc_samuel_heroi_estilo');
+                botao.innerText = "Transformar!";
+                sc_samuel_estado_heroi = false;
+            }
+        }
+    </script>
+</body>
+</html>
